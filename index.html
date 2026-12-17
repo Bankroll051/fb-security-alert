@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title id="page-title">Facebook - Security Alert</title>
+    <style>
+        /* Base Styles */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #1c1e21;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        /* Logo */
+        .logo {
+            color: #1877f2;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1c1e21;
+        }
+
+        p {
+            font-size: 14px;
+            color: #606770;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background-color: #fff8e6;
+            border: 1px solid #ffe58f;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            color: #8a6d3b;
+            font-size: 13px;
+            text-align: left;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+        
+        .alert-icon {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* Inputs */
+        input {
+            width: 100%;
+            padding: 14px 12px;
+            margin-bottom: 12px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            font-size: 16px;
+            background-color: #f5f6f7;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #1877f2;
+            background-color: white;
+        }
+
+        /* Button */
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #166fe5;
+        }
+
+        /* Footer Links */
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #606770;
+        }
+        
+        .footer a {
+            color: #1877f2;
+            text-decoration: none;
+        }
+
+        /* RTL Support for Arabic */
+        .rtl {
+            direction: rtl;
+            text-align: right;
+        }
+        
+        .rtl .alert-box {
+            text-align: right;
+        }
+
+        /* Desktop Adjustments */
+        @media (min-width: 600px) {
+            .container {
+                padding: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="main-container">
+    <!-- The Logo -->
+    <div class="logo">facebook</div>
+    
+    <!-- Dynamic Content Area -->
+    <h2 id="headline">Security Alert</h2>
+    <p id="body-text">We noticed a new login to your account from Netherlands.</p>
+    
+    <div class="alert-box" id="alert-box">
+        <span class="alert-icon">⚠️</span>
+        <span id="alert-text">Please verify your identity to keep your account secure.</span>
+    </div>
+
+    <form action="#" method="POST">
+        <input type="text" name="email" id="input-email" placeholder="Email or Phone Number" required autocomplete="off">
+        <input type="password" name="pass" id="input-pass" placeholder="Password" required autocomplete="off">
+        <button type="submit" id="btn-login">Log In</button>
+    </form>
+
+    <div class="footer">
+        <a href="#" id="link-forgot">Forgot Password?</a> | <a href="#" id="link-help">Help Center</a>
+    </div>
+</div>
+
+<script>
+    // Language Configuration
+    const translations = {
+        en: {
+            title: "Facebook - Security Alert",
+            headline: "Security Alert",
+            body: "We noticed a new login to your account from Netherlands.",
+            alert: "Please verify your identity to keep your account secure.",
+            emailPlaceholder: "Email or Phone Number",
+            passPlaceholder: "Password",
+            btn: "Log In",
+            forgot: "Forgot Password?",
+            help: "Help Center",
+            dir: "ltr"
+        },
+        fr: {
+            title: "Facebook - Alerte de Sécurité",
+            headline: "Alerte de Sécurité",
+            body: "Nous avons détecté une nouvelle connexion à votre compte depuis la France.",
+            alert: "Veuillez vérifier votre identité pour sécuriser votre compte.",
+            emailPlaceholder: "Email ou numéro de téléphone",
+            passPlaceholder: "Mot de passe",
+            btn: "Se Connecter",
+            forgot: "Mot de passe oublié ?",
+            help: "Centre d'aide",
+            dir: "ltr"
+        },
+        ar: {
+            title: "فيسبوك - تنبيه أمان",
+            headline: "تنبيه أمان",
+            body: "لاحظنا تسجيل دخول جديد إلى حسابك من المغرب.",
+            alert: "يرجى التحقق من هويتك للحفاظ على أمان حسابك.",
+            emailPlaceholder: "البريد الإلكتروني أو رقم الهاتف",
+            passPlaceholder: "كلمة المرور",
+            btn: "تسجيل الدخول",
+            forgot: "نسيت كلمة المرور؟",
+            help: "مركز المساعدة",
+            dir: "rtl"
+        }
+    };
+
+    // Detect Language
+    function getBrowserLanguage() {
+        const userLang = navigator.language || navigator.userLanguage; 
+        if (userLang.startsWith('ar')) return 'ar';
+        if (userLang.startsWith('fr')) return 'fr';
+        return 'en'; // Default to English
+    }
+
+    // Apply Translation
+    function applyLanguage(lang) {
+        const data = translations[lang];
+        const container = document.getElementById('main-container');
+
+        // Set Direction (RTL for Arabic)
+        if (data.dir === 'rtl') {
+            container.classList.add('rtl');
+        } else {
+            container.classList.remove('rtl');
+        }
+
+        // Update Text
+        document.title = data.title;
+        document.getElementById('page-title').textContent = data.title;
+        document.getElementById('headline').textContent = data.headline;
+        document.getElementById('body-text').textContent = data.body;
+        document.getElementById('alert-text').textContent = data.alert;
+        
+        // Update Placeholders & Buttons
+        document.getElementById('input-email').placeholder = data.emailPlaceholder;
+        document.getElementById('input-pass').placeholder = data.passPlaceholder;
+        document.getElementById('btn-login').textContent = data.btn;
+        document.getElementById('link-forgot').textContent = data.forgot;
+        document.getElementById('link-help').textContent = data.help;
+    }
+
+    // Run on Load
+    const currentLang = getBrowserLanguage();
+    applyLanguage(currentLang);
+</script>
+
+</body>
+</html>
